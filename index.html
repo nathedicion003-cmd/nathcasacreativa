@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nath Casa Creativa · Regalos personalizados</title>
+<meta name="description" content="Mugs, camisetas y forros de celular con tu diseño, hechos con sublimación. Escríbenos por WhatsApp.">
+<meta name="theme-color" content="#3F3870">
+<meta property="og:title" content="Nath Casa Creativa · Ese regalo que nadie más tiene">
+<meta property="og:description" content="Mugs, camisetas y forros de celular con tu foto, tu nombre o tu idea.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Nath Casa Creativa">
+<meta property="og:url" content="https://nathedicion003.github.io/nathcasacreativa/">
+<meta property="og:image" content="https://nathedicion003.github.io/nathcasacreativa/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nathedicion003.github.io/nathcasacreativa/">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --morado: #5E5593;
+    --noche: #3F3870;
+    --noche-2: #2E2956;
+    --rosa: #E91E6B;
+    --rosa-btn: #D81B60;      /* rosa un punto más oscuro: texto blanco legible */
+    --turquesa: #41B6A9;
+    --crema: #FFFBF7;
+    --suave: #F1EEFA;
+    --tinta: #1F1A3D;
+    --gris: #5B5778;
+    --radio: 24px;
+    --titulo: "Montserrat", "Trebuchet MS", system-ui, sans-serif;
+    --texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --sombra: 0 10px 30px rgba(20,16,50,.28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
+  body {
+    margin: 0; font-family: var(--texto); color: var(--tinta); background: var(--noche);
+    -webkit-font-smoothing: antialiased; line-height: 1.5;
+  }
+  /* Textura de marca, suave: solo se insinúa */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2;
+    background: #8079B8 url("assets/textura.png") center / cover no-repeat;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(46,41,86,.86) 0%, rgba(63,56,112,.80) 55%, rgba(46,41,86,.90) 100%);
+  }
+  .wrap { width: min(100% - 32px, 560px); margin-inline: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+
+  /* Barra de progreso de lectura */
+  #progreso { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--rosa), var(--turquesa)); z-index: 50; }
+
+  /* HERO: panel claro con esquina inferior redondeada (sobre fondo oscuro) */
+  .hero { position: relative; color: var(--tinta); background: var(--crema); border-radius: 0 0 40px 40px; padding: 14px 0 34px; overflow: hidden; box-shadow: 0 20px 50px rgba(20,16,50,.4); }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 60% at 90% 0%, #F4DFF0 0%, transparent 60%), radial-gradient(90% 50% at 0% 70%, #DDF3EF 0%, transparent 60%); pointer-events: none; }
+  .hero .wrap { position: relative; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 99px; background: var(--noche); box-shadow: 0 8px 24px rgba(63,56,112,.35); }
+  .nav img { height: 40px; width: auto; display: block; filter: brightness(0) invert(1); }
+  .nav a { text-decoration: none; background: var(--rosa-btn); color: #fff; font: 800 .9rem var(--texto); padding: 11px 18px; border-radius: 99px; white-space: nowrap; }
+  .etiqueta { display: inline-flex; align-items: center; gap: 8px; margin: 26px 0 0; padding: 7px 14px; border-radius: 99px; background: #fff; border: 1px solid #E4DFF4; color: var(--noche); font: 800 .8rem var(--texto); box-shadow: 0 2px 8px rgba(63,56,112,.08); }
+  .etiqueta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--turquesa); }
+  h1 { font-family: var(--titulo); font-weight: 800; font-size: calc(clamp(2.4rem, 11vw, 3.5rem) * .9); line-height: 1.08; margin: 16px 0 14px; letter-spacing: -.02em; color: var(--tinta); }
+  h1 mark { background: var(--rosa-btn); color: #fff; padding: 0 .22em; border-radius: .22em; display: inline-block; transform: rotate(-2deg); }
+  .sub { margin: 0 0 22px; max-width: 34ch; font-size: 1.05rem; font-weight: 500; color: var(--gris); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 14px 26px; border-radius: 99px; text-decoration: none; border: 0; cursor: pointer; font: 800 1.1rem var(--titulo); transition: transform .15s ease, box-shadow .15s ease; }
+  .btn svg { width: 26px; height: 26px; flex: none; }
+  .btn-wa { background: var(--rosa-btn); color: #fff; width: 100%; box-shadow: 0 10px 26px rgba(216,27,96,.4); }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(216,27,96,.5); }
+  .btn-wa:active { transform: scale(.98); }
+  .btn-ghost { background: transparent; color: var(--noche); border: 2px solid var(--noche); min-height: 52px; font-size: 1rem; margin-top: 10px; width: 100%; }
+  .btn-ghost:hover { background: rgba(63,56,112,.08); }
+
+  /* Escenario: logo grande dentro de un círculo con anillos y tarjetas de cristal flotando */
+  .escena { position: relative; width: min(82vw, 330px); aspect-ratio: 1 / 1; margin: 34px auto 6px; }
+  .escena .disco { position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #E6E0F7 55%, #CFC6EE 100%); box-shadow: inset 0 -12px 30px rgba(94,85,147,.18), 0 20px 40px rgba(94,85,147,.25); display: grid; place-items: center; }
+  .escena .disco img { width: 58%; height: auto; display: block; filter: drop-shadow(0 8px 14px rgba(63,56,112,.25)); }
+  .escena .anillo { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed rgba(94,85,147,.45); animation: gira 60s linear infinite; }
+  .escena .anillo-2 { inset: -7%; border: 1.5px solid rgba(65,182,169,.35); animation: none; }
+  .chipf { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 16px; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 24px rgba(63,56,112,.22); font: 800 .85rem var(--texto); color: var(--noche); animation: flota 5s ease-in-out infinite; white-space: nowrap; }
+  .chipf i { font-style: normal; font-size: 1.25rem; line-height: 1; }
+  .chipf.a { left: -6%; top: 10%; transform: rotate(-6deg); }
+  .chipf.b { right: -8%; top: 2%; transform: rotate(5deg); animation-delay: -1.2s; }
+  .chipf.c { left: -8%; bottom: 14%; transform: rotate(4deg); animation-delay: -2.4s; }
+  .chipf.d { right: -6%; bottom: 4%; transform: rotate(-5deg); animation-delay: -3.4s; background: var(--rosa-btn); color: #fff; border-color: transparent; }
+  .chispa { position: absolute; font-size: 1.6rem; line-height: 1; color: var(--rosa); animation: titila 3s ease-in-out infinite; }
+  .chispa.s1 { top: -4%; left: 38%; color: var(--turquesa); }
+  .chispa.s2 { bottom: 0; left: 40%; }
+  @keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @keyframes titila { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .45; scale: .8; } }
+
+  .confia { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 26px 0 0; padding: 0; list-style: none; font: 800 .85rem var(--texto); color: var(--noche); }
+  .confia li::before { content: "✓ "; color: #2B8F84; }
+
+  /* Cinta de palabras */
+  .cinta { overflow: hidden; background: var(--rosa-btn); color: #fff; padding: 10px 0; transform: rotate(-1.5deg); margin: 6px -10px 0; }
+  .cinta div { display: flex; gap: 28px; width: max-content; animation: marcha 26s linear infinite; font: 800 1rem var(--titulo); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+  @keyframes marcha { to { transform: translateX(-50%); } }
+
+  /* Secciones claras sobre fondo oscuro */
+  .bloque { padding: 56px 0 8px; }
+  .bloque h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(1.8rem, 7vw, 2.3rem); line-height: 1.05; color: #fff; margin: 0 0 8px; text-align: center; }
+  .bloque .lead { margin: 0 auto 22px; max-width: 34ch; text-align: center; color: #D9D4F2; font-weight: 600; }
+  .empuje { display: block; margin: 26px 0 0; text-align: center; color: #CFC9EC; font-weight: 800; text-decoration: none; font-size: .95rem; }
+  .empuje::after { content: " ↓"; }
+
+  /* Qué personalizamos */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile {
+    display: grid; gap: 4px; padding: 18px 16px 16px; border-radius: var(--radio); text-decoration: none;
+    background: var(--crema); color: var(--tinta); box-shadow: var(--sombra); transition: transform .15s ease;
+  }
+  .tile:hover { transform: translateY(-3px); }
+  .tile .emo { font-size: 2.2rem; line-height: 1; }
+  .tile b { font: 800 1.2rem/1.1 var(--titulo); color: var(--noche); margin-top: 6px; }
+  .tile span { font-size: .9rem; color: var(--gris); font-weight: 600; line-height: 1.35; }
+  .tile.k { background: linear-gradient(135deg, #FF7AAE, var(--rosa)); color: #fff; }
+  .tile.k b, .tile.k span { color: #fff; }
+
+  /* Catálogo */
+  .filtros { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 14px; scrollbar-width: none; }
+  .filtros::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 0; cursor: pointer; padding: 10px 18px; border-radius: 99px; font: 800 .95rem var(--texto); background: rgba(255,255,255,.14); color: #fff; }
+  .chip[aria-pressed="true"] { background: #fff; color: var(--noche); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tarjeta { padding: 0; border: 0; cursor: pointer; text-align: left; overflow: hidden; background: var(--crema); border-radius: var(--radio); box-shadow: var(--sombra); font: inherit; color: inherit; transition: transform .15s ease; }
+  .tarjeta:hover { transform: translateY(-3px); }
+  .foto { aspect-ratio: 1 / 1; background: var(--suave); overflow: hidden; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .info { padding: 10px 14px 14px; }
+  .info strong { display: block; font: 800 1.05rem/1.15 var(--titulo); color: var(--noche); }
+  .info small { color: var(--gris); font-weight: 700; }
+  .vacio { grid-column: 1 / -1; padding: 22px 20px; border-radius: var(--radio); background: rgba(255,255,255,.1); border: 2px dashed rgba(255,255,255,.4); color: #fff; text-align: center; }
+  .vacio b { display: block; font: 800 1.2rem var(--titulo); margin-bottom: 4px; }
+  .vacio .btn { margin-top: 14px; min-height: 52px; font-size: 1rem; }
+
+  /* Pasos */
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: p; }
+  .pasos li { counter-increment: p; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; background: var(--crema); border-radius: var(--radio); padding: 16px; box-shadow: var(--sombra); }
+  .pasos li::before { content: counter(p); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 800 1.4rem var(--titulo); color: #fff; background: var(--morado); }
+  .pasos li:nth-child(2)::before { background: var(--rosa-btn); }
+  .pasos li:nth-child(3)::before { background: #2B8F84; }
+  .pasos b { display: block; font: 800 1.15rem var(--titulo); color: var(--noche); }
+  .pasos span { color: var(--gris); font-weight: 600; }
+
+  /* Confianza */
+  .porque { display: grid; gap: 12px; }
+  .porque div { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 16px; border-radius: var(--radio); background: rgba(255,255,255,.1); color: #fff; }
+  .porque i { font-style: normal; font-size: 1.8rem; line-height: 1; }
+  .porque b { display: block; font: 800 1.1rem var(--titulo); }
+  .porque span { color: #DDD8F5; font-weight: 600; font-size: .95rem; }
+
+  /* Reseñas (solo aparecen si hay reseñas reales cargadas) */
+  .resenas { display: grid; gap: 12px; }
+  .resena { background: var(--crema); border-radius: var(--radio); padding: 18px; box-shadow: var(--sombra); }
+  .resena p { margin: 0 0 8px; font-weight: 700; }
+  .resena small { color: var(--gris); font-weight: 800; }
+
+  /* Redes: míralo en acción */
+  .redes { display: grid; gap: 12px; }
+  .red { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--radio); text-decoration: none; font: 800 1.1rem var(--titulo); box-shadow: var(--sombra); }
+  .red svg { width: 30px; height: 30px; flex: none; }
+  .red small { display: block; font: 700 .85rem var(--texto); opacity: .9; }
+  .red.ig { background: #fff; color: var(--noche); }
+  .red.tt { background: var(--turquesa); color: var(--tinta); }
+
+  /* FAQ */
+  details { background: rgba(255,255,255,.1); border-radius: 18px; color: #fff; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 16px 18px; font: 800 1.05rem var(--titulo); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0; padding: 0 18px 16px; color: #DDD8F5; font-weight: 600; }
+
+  /* Cierre */
+  .cierre { margin: 56px 0 0; padding: 34px 22px; border-radius: 30px; text-align: center; background: linear-gradient(135deg, var(--rosa-btn), var(--morado)); color: #fff; box-shadow: var(--sombra); }
+  .cierre h2 { font: 800 1.9rem/1.05 var(--titulo); margin: 0 0 8px; color: #fff; }
+  .cierre p { margin: 0 0 20px; font-weight: 700; }
+  .cierre .btn { background: #fff; color: var(--rosa-btn); width: 100%; }
+  footer { padding: 34px 0 120px; text-align: center; color: #CFC9EC; font-weight: 700; font-size: .9rem; }
+  footer button { margin-top: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 99px; padding: 10px 20px; font: 800 .95rem var(--texto); }
+
+  /* Barra fija de WhatsApp */
+  #fija { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, rgba(46,41,86,.95) 40%); transform: translateY(110%); transition: transform .25s ease; pointer-events: none; }
+  #fija.ver { transform: none; }
+  #fija .btn { pointer-events: auto; width: min(100%, 528px); margin: 0 auto; display: flex; min-height: 56px; }
+
+  /* Ventana de producto */
+  dialog { border: 0; padding: 0; border-radius: 26px; width: min(92vw, 460px); background: var(--crema); color: var(--tinta); overflow: hidden; }
+  dialog::backdrop { background: rgba(20,16,50,.75); }
+  dialog .cuerpo { padding: 16px 18px 20px; display: grid; gap: 12px; }
+  dialog h3 { margin: 0; font: 800 1.4rem var(--titulo); color: var(--noche); }
+  dialog p { margin: 0; color: var(--gris); font-weight: 600; }
+  dialog .btn { min-height: 54px; font-size: 1.05rem; }
+  .cerrar { position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--noche); font: 800 1.1rem var(--texto); cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .aviso { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 12px 20px; border-radius: 99px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+  .aviso.ver { opacity: 1; }
+
+  /* Aparecer al hacer scroll */
+  .rev { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  .rev.in { opacity: 1; transform: none; }
+
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } .rev { opacity: 1; transform: none; transition: none; }
+    .cinta div { animation: none; } .chipf, .anillo, .chispa { animation: none; } .btn, .tile, .tarjeta { transition: none; } #fija { transition: none; }
+  }
+
+  /* ===== GLASSMORPHISM estilo Apple (liquid glass) =====
+     Receta: fondo translúcido + desenfoque con saturación + borde fino de luz + brillo interior arriba + sombra suave.
+     Se apoya en manchas de color detrás (rosa y turquesa) para que el cristal tenga algo que refractar. */
+  :root {
+    --vidrio: rgba(255,255,255,.13);
+    --vidrio-borde: rgba(255,255,255,.30);
+    --vidrio-luz: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.05);
+    --vidrio-sombra: 0 14px 34px rgba(14,10,44,.32);
+    --desenfoque: blur(22px) saturate(180%);
+  }
+  body::after {
+    background:
+      radial-gradient(60% 34% at 8% 22%, rgba(233,30,107,.42), transparent 70%),
+      radial-gradient(55% 30% at 96% 48%, rgba(65,182,169,.34), transparent 70%),
+      radial-gradient(70% 36% at 20% 84%, rgba(233,30,107,.30), transparent 70%),
+      radial-gradient(60% 30% at 90% 96%, rgba(128,121,184,.55), transparent 70%),
+      linear-gradient(180deg, rgba(46,41,86,.86) 0%, rgba(63,56,112,.78) 55%, rgba(46,41,86,.90) 100%);
+  }
+  .nav, .etiqueta, .chipf, .tile, .tarjeta, .pasos li, .porque div, details, .vacio, .chip, .resena, .red, .cierre, footer button, dialog, .cerrar {
+    -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque);
+    border: 1px solid var(--vidrio-borde); box-shadow: var(--vidrio-luz), var(--vidrio-sombra);
+  }
+
+  /* Sobre el panel claro del hero: cristal oscuro (barra) y cristal blanco (etiqueta y tarjetas flotantes) */
+  .nav { background: rgba(63,56,112,.74); border-color: rgba(255,255,255,.22); }
+  .etiqueta { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.85); box-shadow: var(--vidrio-luz), 0 4px 14px rgba(63,56,112,.12); }
+  .chipf { background: rgba(255,255,255,.46); border-color: rgba(255,255,255,.85); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3), 0 12px 28px rgba(63,56,112,.22); }
+  .chipf.d { background: linear-gradient(135deg, rgba(233,30,107,.88), rgba(216,27,96,.78)); border-color: rgba(255,255,255,.4); }
+
+  /* Sobre el fondo oscuro: cristal claro con texto blanco */
+  .tile, .tarjeta, .pasos li, .resena { background: var(--vidrio); color: #fff; }
+  .tile b, .info strong, .pasos b, .resena p { color: #fff; }
+  .tile span, .info small, .pasos span, .resena small { color: #E3DEF7; }
+  .tile.k { background: linear-gradient(135deg, rgba(255,122,174,.62), rgba(233,30,107,.52)); }
+  .tarjeta .foto { background: rgba(255,255,255,.12); }
+  .porque div, details, .vacio, .chip { background: var(--vidrio); }
+  .chip[aria-pressed="true"] { background: rgba(255,255,255,.88); color: var(--noche); }
+  .red.ig { background: rgba(255,255,255,.88); color: var(--noche); }
+  .red.tt { background: rgba(65,182,169,.80); color: var(--tinta); }
+  .cierre { background: linear-gradient(135deg, rgba(233,30,107,.74), rgba(94,85,147,.66)); }
+  footer button { background: var(--vidrio); }
+  .pasos li::before { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px rgba(14,10,44,.3); }
+
+  /* Ventana de producto y botón cerrar */
+  dialog { background: rgba(255,251,247,.80); border-color: rgba(255,255,255,.7); }
+  dialog::backdrop { background: rgba(20,16,50,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .cerrar { background: rgba(255,255,255,.75); }
+
+  /* Botón de WhatsApp: se queda sólido (es el que convierte), con luz de cristal arriba */
+  .btn-wa { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 26px rgba(216,27,96,.4); }
+  #fija { background: linear-gradient(180deg, transparent, rgba(46,41,86,.7) 45%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%); mask-image: linear-gradient(180deg, transparent, #000 40%); }
+
+  /* Si el navegador no soporta desenfoque, el vidrio se hace más opaco para que siga leyéndose */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --vidrio: rgba(74,66,128,.92); }
+    .nav { background: rgba(63,56,112,.96); } .chipf, .etiqueta { background: rgba(255,255,255,.92); }
+    dialog { background: var(--crema); } #fija { background: linear-gradient(180deg, transparent, rgba(46,41,86,.95) 40%); }
+  }
+
+  /* ===== GRADIENT MESH =====
+     Varias manchas de color (rosa, turquesa, lila) fundidas entre sí, con deriva lenta.
+     Solo se mueve una capa con transform: barato para el móvil. */
+  body::after {
+    inset: -25%;
+    background:
+      radial-gradient(38% 32% at 18% 20%, rgba(233,30,107,.58), transparent 70%),
+      radial-gradient(34% 30% at 82% 26%, rgba(65,182,169,.46), transparent 70%),
+      radial-gradient(40% 34% at 72% 78%, rgba(128,121,184,.62), transparent 72%),
+      radial-gradient(36% 30% at 22% 80%, rgba(255,122,174,.42), transparent 70%),
+      radial-gradient(30% 26% at 50% 48%, rgba(94,85,147,.55), transparent 70%),
+      linear-gradient(180deg, rgba(46,41,86,.86) 0%, rgba(63,56,112,.80) 55%, rgba(46,41,86,.90) 100%);
+    animation: malla 30s ease-in-out infinite alternate; will-change: transform;
+  }
+  @keyframes malla {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    50%  { transform: translate3d(-3%, 2%, 0) rotate(3deg) scale(1.06); }
+    100% { transform: translate3d(3%, -3%, 0) rotate(-3deg) scale(1.02); }
+  }
+  /* Hero claro: malla en tonos pastel */
+  .hero::before {
+    inset: -12%;
+    background:
+      radial-gradient(60% 45% at 90% 6%, #F8C9E1 0%, transparent 62%),
+      radial-gradient(55% 40% at 6% 36%, #BFEDE6 0%, transparent 62%),
+      radial-gradient(50% 36% at 82% 62%, #DCD4F6 0%, transparent 62%),
+      radial-gradient(60% 40% at 18% 96%, #FFD9C7 0%, transparent 62%);
+    animation: malla 22s ease-in-out infinite alternate; will-change: transform;
+  }
+  /* Tarjeta final con malla de color */
+  .cierre {
+    background:
+      radial-gradient(70% 90% at 12% 8%, rgba(255,122,174,.85), transparent 60%),
+      radial-gradient(60% 80% at 92% 18%, rgba(65,182,169,.55), transparent 60%),
+      radial-gradient(80% 90% at 70% 104%, rgba(94,85,147,.92), transparent 65%),
+      linear-gradient(135deg, rgba(216,27,96,.80), rgba(94,85,147,.74));
+  }
+  @media (prefers-reduced-motion: reduce) { body::after, .hero::before { animation: none; } }
+
+  /* ===== PARALLAX LIGERO =====
+     Un solo valor (--sy = píxeles de scroll) mueve capas a distinta velocidad con la propiedad `translate`.
+     Solo se activa si el JS pone la clase .par (nunca con "reducir movimiento"). */
+  .par body::after { translate: 0 calc(min(var(--sy), 4000) * -.03 * 1px); }
+  .par .hero::before { translate: 0 calc(min(var(--sy), 700) * .10 * 1px); }
+  .par .escena .disco { translate: 0 calc(min(var(--sy), 700) * -.05 * 1px); }
+  .par .escena .anillo { translate: 0 calc(min(var(--sy), 700) * -.09 * 1px); }
+  .par .escena .anillo-2 { translate: 0 calc(min(var(--sy), 700) * -.02 * 1px); }
+  .par .chispa { translate: 0 calc(min(var(--sy), 700) * -.16 * 1px); }
+  .par .chipf.a, .par .chipf.c { --py: calc(min(var(--sy), 700) * -.12 * 1px); }
+  .par .chipf.b, .par .chipf.d { --py: calc(min(var(--sy), 700) * -.20 * 1px); }
+  .par .chipf { animation-name: flota-par; }
+  @keyframes flota-par { 0%, 100% { translate: 0 var(--py, 0px); } 50% { translate: 0 calc(var(--py, 0px) - 8px); } }
+
+  /* Barra superior armonizada con la página: cristal con la misma malla (lila, rosa y turquesa) */
+  .nav {
+    background:
+      radial-gradient(70% 160% at 100% 0%, rgba(233,30,107,.50), transparent 66%),
+      radial-gradient(55% 150% at 0% 100%, rgba(65,182,169,.34), transparent 66%),
+      linear-gradient(135deg, rgba(128,121,184,.82), rgba(94,85,147,.80));
+    border-color: rgba(255,255,255,.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.12), 0 10px 26px rgba(94,85,147,.30);
+  }
+  .nav a {
+    background: linear-gradient(135deg, #FF6AA3, #E91E6B);
+    border: 1px solid rgba(255,255,255,.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px rgba(216,27,96,.38);
+  }
+
+  /* ===== ESTADOS DE LOS BOTONES DE ACCIÓN =====
+     hover (solo con puntero, para que no se quede "pegado" en el móvil), pulsado (:active) y foco de teclado. */
+  .btn, .nav a, .red, .chip, footer button, .cerrar { transition: transform .18s ease, box-shadow .18s ease, background .18s ease, filter .18s ease, color .18s ease, border-color .18s ease; }
+  @media (hover: hover) {
+    /* WhatsApp principal (hero, barra fija, ventana): sube, se ilumina y el icono se inclina */
+    .btn-wa:hover { transform: translateY(-3px); filter: brightness(1.06) saturate(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 16px 34px rgba(216,27,96,.55); }
+    .btn-wa:hover svg { transform: rotate(-10deg) scale(1.1); }
+    .btn svg { transition: transform .18s ease; }
+    /* Botón secundario: se llena de color de marca */
+    .btn-ghost:hover { background: var(--noche); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(63,56,112,.35); }
+    /* Botón de la barra superior */
+    .nav a:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 22px rgba(216,27,96,.5); }
+    /* Botón blanco de la tarjeta final */
+    .cierre .btn:hover { transform: translateY(-3px); background: #FFF3F8; box-shadow: 0 16px 34px rgba(14,10,44,.4); }
+    /* Instagram y TikTok */
+    .red:hover { transform: translateY(-3px); filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 16px 32px rgba(14,10,44,.4); }
+    /* Filtros del catálogo, compartir, cerrar y categorías */
+    .chip:hover { background: rgba(255,255,255,.26); transform: translateY(-1px); }
+    .chip[aria-pressed="true"]:hover { background: #fff; }
+    footer button:hover { background: rgba(255,255,255,.26); border-color: rgba(255,255,255,.85); transform: translateY(-2px); }
+    .cerrar:hover { background: #fff; transform: scale(1.08) rotate(90deg); }
+    .tile:hover, .tarjeta:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.55); box-shadow: var(--vidrio-luz), 0 18px 38px rgba(14,10,44,.42); }
+    .empuje:hover { color: #fff; }
+  }
+  /* Al pulsar (también en el móvil): se hunde un poco */
+  .btn:active, .nav a:active, .red:active, .chip:active, footer button:active { transform: scale(.97); filter: brightness(.97); transition-duration: .06s; }
+  .tile:active, .tarjeta:active { transform: scale(.98); }
+  /* Foco de teclado visible y de marca */
+  .btn:focus-visible, .nav a:focus-visible, .red:focus-visible, .chip:focus-visible, footer button:focus-visible, .cerrar:focus-visible, .tile:focus-visible, .tarjeta:focus-visible {
+    outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(233,30,107,.65);
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .nav a, .red, .chip, footer button, .cerrar, .btn svg { transition: none; } .btn-wa:hover svg { transform: none; } }
+</style>
+</head>
+<body>
+<div id="progreso"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.300.8 3.100.7a2.600 2.600 0 0 0 1.700-1.200c.2-.4.2-.8.1-.9-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.500" cy="6.500" r="1.200" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.600 3a5 5 0 0 0 3.900 4.400v3.200a8 8 0 0 1-3.800-1.100v6.200a6 6 0 1 1-6-6h.7v3.300a2.800 2.800 0 1 0 2 2.700V3h3.200Z"/></symbol>
+</svg>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <div class="nav">
+        <img src="assets/logo.png" alt="Nath Casa Creativa">
+        <a id="cta-nav" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <div class="etiqueta">Regalos personalizados con sublimación</div>
+      <h1>Ese regalo que <mark>nadie más</mark> tiene.</h1>
+      <p class="sub">Mugs, camisetas y forros de celular con tu foto, tu nombre o tu idea.</p>
+      <a id="cta" class="btn btn-wa" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener">
+        <svg><use href="#i-wa"/></svg> Quiero el mío
+      </a>
+      <a class="btn btn-ghost" href="#que">Ver qué puedo personalizar</a>
+
+      <div class="escena" aria-hidden="true">
+        <div class="anillo anillo-2"></div>
+        <div class="anillo"></div>
+        <div class="disco"><img src="assets/logo.png" alt=""></div>
+        <span class="chispa s1">✦</span><span class="chispa s2">✦</span>
+        <div class="chipf a"><i>☕</i> Mugs</div>
+        <div class="chipf b"><i>👕</i> Camisetas</div>
+        <div class="chipf c"><i>📱</i> Forros</div>
+        <div class="chipf d"><i>🎁</i> Kits</div>
+      </div>
+
+      <ul class="confia">
+        <li>Atención directa por WhatsApp</li>
+        <li>Diseño a tu medida</li>
+        <li>Sublimación</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="cinta" aria-hidden="true"><div><span>Mugs</span><span>·</span><span>Camisetas</span><span>·</span><span>Forros de celular</span><span>·</span><span>Kits de temporada</span><span>·</span><span>Tu diseño</span><span>·</span><span>Mugs</span><span>·</span><span>Camisetas</span><span>·</span><span>Forros de celular</span><span>·</span><span>Kits de temporada</span><span>·</span><span>Tu diseño</span><span>·</span></div></div>
+
+  <section class="bloque" id="que">
+    <div class="wrap rev">
+      <h2>¿Qué quieres personalizar?</h2>
+      <p class="lead">Elige uno y cuéntanos tu idea.</p>
+      <div class="tiles">
+        <a class="tile" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><span class="emo">☕</span><b>Mugs</b><span>Tu foto, tu frase, tu mejor café.</span></a>
+        <a class="tile" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><span class="emo">👕</span><b>Camisetas</b><span>Con tu estilo, para ti o para regalar.</span></a>
+        <a class="tile" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><span class="emo">📱</span><b>Forros de celular</b><span>Tu celular, con tu personalidad.</span></a>
+        <a class="tile k" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><span class="emo">🎁</span><b>Kits de temporada</b><span>Para cada fecha especial.</span></a>
+      </div>
+      <a class="empuje" href="#catalogo">Mira nuestro catálogo</a>
+    </div>
+  </section>
+
+  <section class="bloque" id="catalogo">
+    <div class="wrap rev">
+      <h2>Catálogo</h2>
+      <p class="lead">Trabajos reales de Nath Casa Creativa. Toca uno para verlo grande.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría" hidden></div>
+      <div class="grid" id="grid"></div>
+      <a class="empuje" href="#como">¿Cómo pedirlo?</a>
+    </div>
+  </section>
+
+  <section class="bloque" id="como">
+    <div class="wrap rev">
+      <h2>Pedir es facilísimo</h2>
+      <p class="lead">Tres pasos y listo.</p>
+      <ol class="pasos">
+        <li><div><b>Escríbenos</b><span>Dinos qué objeto quieres y tu idea: foto, nombre o frase.</span></div></li>
+        <li><div><b>Lo diseñamos contigo</b><span>Te ayudamos a que el diseño quede como lo imaginas.</span></div></li>
+        <li><div><b>Lo sublimamos y es tuyo</b><span>Colores vivos y listo para regalar.</span></div></li>
+      </ol>
+      <a class="empuje" href="#porque">¿Por qué con nosotras?</a>
+    </div>
+  </section>
+
+  <section class="bloque" id="porque">
+    <div class="wrap rev">
+      <h2>Por qué Nath Casa Creativa</h2>
+      <p class="lead">Un negocio pequeño, con cara y con cariño.</p>
+      <div class="porque">
+        <div><i>💬</i><p style="margin:0"><b>Hablas directo con Nath</b><span>Sin bots ni formularios eternos: te responde la creadora por WhatsApp.</span></p></div>
+        <div><i>🎨</i><p style="margin:0"><b>Cada pedido es único</b><span>Nada de plantillas iguales para todos: tu idea es el centro.</span></p></div>
+        <div><i>✨</i><p style="margin:0"><b>Sublimación de verdad</b><span>La tinta pasa a la superficie del producto: colores vivos y no un sticker pegado.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="sec-resenas" hidden>
+    <div class="wrap rev">
+      <h2>Lo que dicen de Nath Casa Creativa</h2>
+      <div class="resenas" id="resenas"></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="wrap rev">
+      <h2>Míralo en acción</h2>
+      <p class="lead">Mira cómo hacemos los pedidos y los resultados reales.</p>
+      <div class="redes">
+        <a class="red ig" href="https://www.instagram.com/nathcasacreativa?jplx=dDF0eHBpdnlsZ2M2&utm_source=qr&wa_status_inline=true" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram<small>@nathcasacreativa</small></span></a>
+        <a class="red tt" href="https://www.tiktok.com/@nath.casa.creativ?_r=1&_t=ZS-9CJDEngUkWA" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg><span>TikTok<small>@nath.casa.creativ</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="wrap rev">
+      <h2>Dudas rápidas</h2>
+      <details><summary>¿Qué es la sublimación?</summary><p>Es una técnica de estampado en la que la tinta pasa a la superficie del producto con calor. Por eso el diseño queda integrado, con colores vivos.</p></details>
+      <details><summary>¿Puedo enviar mi propia foto o diseño?</summary><p>Sí. Escríbenos por WhatsApp con tu idea y te decimos cómo prepararla.</p></details>
+      <details><summary>¿Cuánto cuesta y cuánto tarda?</summary><p>Depende del producto y del diseño. Escríbenos y te lo confirmamos en el mismo chat.</p></details>
+      <details><summary>¿Cómo hago mi pedido?</summary><p>Por WhatsApp. Cuéntanos qué quieres personalizar y te guiamos paso a paso.</p></details>
+    </div>
+  </section>
+
+  <div class="wrap rev">
+    <div class="cierre">
+      <h2>¿Lo hacemos junt@s?</h2>
+      <p>Cuéntanos tu idea y la convertimos en regalo.</p>
+      <a class="btn" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Escribir por WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Nath Casa Creativa · Hecho con cariño 💜</p>
+    <button type="button" id="compartir">Compartir esta página</button>
+  </div>
+</footer>
+
+<div id="fija"><a class="btn btn-wa" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Escribir por WhatsApp</a></div>
+
+<dialog id="detalle" aria-labelledby="d-titulo">
+  <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">✕</button>
+  <div class="foto" id="d-foto"></div>
+  <div class="cuerpo">
+    <h3 id="d-titulo"></h3>
+    <p id="d-texto"></p>
+    <a class="btn btn-wa" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Lo quiero</a>
+  </div>
+</dialog>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   1) TUS PRODUCTOS
+   Guarda la foto en  assets/productos/  y añade una línea aquí:
+     { nombre: "Mug Mamá", cat: "Mugs", foto: "assets/productos/mug-mama.jpg", texto: "Descripción corta" },
+   Solo se muestran los productos cuya foto existe. Las categorías se crean solas.
+   ===================================================================== */
+const PRODUCTOS = [
+  // { nombre: "Mug personalizado", cat: "Mugs", foto: "assets/productos/mug-1.jpg", texto: "Con tu foto o tu frase." },
+];
+
+/* =====================================================================
+   2) RESEÑAS REALES (la sección solo aparece si añades alguna)
+   Usa mensajes reales de clientes, con su permiso:
+     { texto: "Quedó hermoso, llegó rapidísimo", quien: "Camila, Bogotá" },
+   ===================================================================== */
+const RESENAS = [
+];
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), filtros = $("#filtros"), dlg = $("#detalle");
+let actual = "Todos", visibles = [];
+
+function cargar(p) {
+  return new Promise(ok => { const i = new Image(); i.onload = () => ok({ ...p, img: i }); i.onerror = () => ok(null); i.src = p.foto; });
+}
+function fotoEl(p) { const d = document.createElement("div"); d.className = "foto"; const i = new Image(); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; d.appendChild(i); return d; }
+
+function pintarFiltros() {
+  const cats = ["Todos", ...new Set(visibles.map(p => p.cat))];
+  filtros.hidden = cats.length < 3;
+  filtros.innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", c === actual);
+    b.onclick = () => { actual = c; pintarFiltros(); pintarGrid(); };
+    filtros.appendChild(b);
+  });
+}
+function pintarGrid() {
+  grid.innerHTML = "";
+  if (!visibles.length) {
+    grid.innerHTML = '<div class="vacio"><b>Estamos subiendo el catálogo 📸</b>Pídelo por WhatsApp y te mostramos trabajos reales.<br><a class="btn btn-wa" href="https://wa.me/message/ZSKKW4XQSJBRL1" target="_blank" rel="noopener">Pedir el catálogo</a></div>';
+    return;
+  }
+  visibles.filter(p => actual === "Todos" || p.cat === actual).forEach(p => {
+    const t = document.createElement("button"); t.type = "button"; t.className = "tarjeta";
+    t.appendChild(fotoEl(p));
+    const info = document.createElement("div"); info.className = "info"; info.innerHTML = "<strong></strong><small></small>";
+    info.querySelector("strong").textContent = p.nombre; info.querySelector("small").textContent = p.cat;
+    t.appendChild(info); t.onclick = () => abrir(p); grid.appendChild(t);
+  });
+}
+function abrir(p) {
+  const f = $("#d-foto"); const n = fotoEl(p); n.id = "d-foto"; f.replaceWith(n);
+  $("#d-titulo").textContent = p.nombre; $("#d-texto").textContent = p.texto || ""; dlg.showModal();
+}
+$("#cerrar").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+Promise.all(PRODUCTOS.map(cargar)).then(r => { visibles = r.filter(Boolean); pintarFiltros(); pintarGrid(); });
+
+if (RESENAS.length) {
+  $("#sec-resenas").hidden = false;
+  RESENAS.forEach(r => {
+    const d = document.createElement("div"); d.className = "resena"; d.innerHTML = "<p></p><small></small>";
+    d.querySelector("p").textContent = "“" + r.texto + "”"; d.querySelector("small").textContent = r.quien; $("#resenas").appendChild(d);
+  });
+}
+
+/* Compartir */
+$("#compartir").onclick = async () => {
+  const datos = { title: "Nath Casa Creativa", text: "Regalos personalizados con sublimación", url: location.href };
+  try { if (navigator.share) await navigator.share(datos); else { await navigator.clipboard.writeText(location.href); aviso("Enlace copiado"); } } catch (e) {}
+};
+function aviso(m) { const a = $("#aviso"); a.textContent = m; a.classList.add("ver"); setTimeout(() => a.classList.remove("ver"), 1800); }
+
+/* Aparecer al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+
+/* Barra de WhatsApp fija: aparece cuando el botón principal sale de pantalla */
+const fija = $("#fija");
+new IntersectionObserver(([e]) => fija.classList.toggle("ver", !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe($("#cta"));
+
+/* Barra de progreso */
+const prog = $("#progreso");
+addEventListener("scroll", () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+
+/* Parallax ligero: un solo valor de scroll (--sy); se apaga con "reducir movimiento" */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const raiz = document.documentElement; let esperando = false;
+  const mover = () => { raiz.style.setProperty("--sy", Math.max(0, scrollY)); esperando = false; };
+  addEventListener("scroll", () => { if (!esperando) { esperando = true; requestAnimationFrame(mover); } }, { passive: true });
+  mover(); raiz.classList.add("par");
+}
+</script>
+</body>
+</html>
